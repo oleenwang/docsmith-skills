@@ -1,5 +1,5 @@
 ---
-name: dataset reconciler
+name: dataset-reconciler
 description: >-
   Find what really changed between two versions of the same table. Loads two
   delimited files, picks a key column, and reports the rows only in the old
@@ -40,7 +40,7 @@ use_cases:
   - Fail a nightly job when two tables disagree, using the exit code
   - Produce a Markdown diff for a ticket without uploading financial data
 support: Reply to the purchase email; correctness or security issues get a patched version
----
+
 
 # dataset reconciler
 
@@ -56,7 +56,7 @@ file, because comparing it is exactly when the data must not travel.
 ## What it does
 
 | Script | What it does |
-| --- | --- |
+|  | --- |
 | `scripts/reconcile.py` | compare two files on a key column: rows only in the old file, rows only in the new file, and rows where a field really changed |
 | `scripts/reconcile_report.py` | render the JSON report as a Markdown diff for a ticket, an email or a commit message |
 
