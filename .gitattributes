@@ -1,0 +1,5 @@
+# Keep every text file in the repository on LF line endings, whatever the
+# operating system it was edited on. The four SKILL.md files and their
+# references are published with LF so that a clone on any platform produces
+# the same bytes.
+* text=auto eol=lf
