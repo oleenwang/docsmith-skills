@@ -39,6 +39,18 @@ jobs:
             head -1 "$d/SKILL.md" | grep -q '^---$' || { echo "no frontmatter: $name"; failed=1; continue; }
             grep -q '^name:' "$d/SKILL.md" || { echo "no name: $name"; failed=1; }
             grep -q '^description:' "$d/SKILL.md" || { echo "no description: $name"; failed=1; }
+            # Agent Skills spec: name must be lowercase kebab-case and equal
+            # the directory name. The Claude API derives the skill's slug from
+            # this field, so a mismatch makes the skill uninstallable there.
+            declared=$(grep -m1 '^name:' "$d/SKILL.md" | sed 's/^name:[[:space:]]*//')
+            if [ "$declared" != "$name" ]; then
+              echo "name '$declared' does not match folder '$name'"
+              failed=1
+            fi
+            if ! printf '%s' "$declared" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+              echo "name '$declared' is not lowercase kebab-case"
+              failed=1
+            fi
             echo "OK $name"
           done
           exit $failed
