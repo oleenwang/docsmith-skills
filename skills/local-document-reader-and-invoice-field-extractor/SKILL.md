@@ -1,5 +1,5 @@
 ---
-name: doc reader
+name: local-document-reader-and-invoice-field-extractor
 description: >-
   Read DOCX, PDF, TXT, JSON and CSV files locally and pull invoice fields
   (vendor, invoice number, date, currency, total, tax, tax rate, line items)
@@ -33,7 +33,7 @@ use_cases:
   - Feed clean text into your own pipeline instead of paying per-page OCR
   - Audit a folder of invoices where the numbers must be traceable to a source line
 support: GitHub issue on the public repository, or reply to the purchase email
----
+
 
 # doc reader
 
@@ -48,7 +48,7 @@ stay on the machine that runs the tool.
 ## What it does
 
 | Script | What it does |
-| --- | --- |
+|  | --- |
 | `scripts/docsmith_read.py` | DOCX, TXT, MD, LOG, RST, JSON, CSV, TSV to text |
 | `scripts/docsmith_read_pdf.py` | PDF text layer to text (no third-party library) |
 | `scripts/docsmith_table.py` | delimited file to typed columns plus column statistics |
