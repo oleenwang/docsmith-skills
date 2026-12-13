@@ -1,0 +1,16 @@
+ACME SUPPLIES LTD
+Invoice Number: INV-2024-0188
+Invoice Date: 2024-03-15
+Due Date: 2024-04-14
+
+Bill to: Northwind Trading Co.
+Reference: PO-55321
+
+Description        Qty    Unit Price    Amount
+Widget A             2       400.00       800.00
+Widget B             1       300.00       300.00
+Service hours        5        20.00       100.00
+
+Subtotal:                            1,200.00
+Sales Tax:                             60.00
+Total Due: USD 1,260.00
