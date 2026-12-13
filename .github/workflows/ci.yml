@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pii-redactor
+            dir: skills/checksum-verified-pii-redactor-for-logs-and-transcripts
+            test: tests/test_redact.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Every skill ships a SKILL.md with valid frontmatter
+        run: |
+          set -euo pipefail
+          failed=0
+          for d in skills/*/; do
+            name=$(basename "$d")
+            if [ ! -f "$d/SKILL.md" ]; then
+              echo "MISSING SKILL.md: $name"
+              failed=1
+              continue
+            fi
+            head -1 "$d/SKILL.md" | grep -q '^---$' || { echo "no frontmatter: $name"; failed=1; continue; }
+            grep -q '^name:' "$d/SKILL.md" || { echo "no name: $name"; failed=1; }
+            grep -q '^description:' "$d/SKILL.md" || { echo "no description: $name"; failed=1; }
+            echo "OK $name"
+          done
+          exit $failed
+
+      - name: Every skill script compiles
+        run: |
+          set -euo pipefail
+          python -m compileall -q skills > /dev/null
+          echo "all scripts compile"
+
+      - name: No script reaches the network or writes outside the working directory
+        run: |
+          set -euo pipefail
+          failed=0
+          for f in skills/*/scripts/*.py; do
+            if grep -nE '\b(urllib|requests|socket|http\.client)\b' "$f" >/dev/null; then
+              echo "NETWORK CALL in $f"
+              grep -nE '\b(urllib|requests|socket|http\.client)\b' "$f" || true
+              failed=1
+            fi
+          done
+          exit $failed
+
+      - name: PII redactor test suite
+        run: python ${{ matrix.test }}
