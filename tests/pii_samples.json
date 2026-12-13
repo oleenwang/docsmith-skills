@@ -1,0 +1,78 @@
+{
+  "report": {
+    "argv": [
+      "scripts/redact.py",
+      "references/sample-support-log.txt",
+      "--report"
+    ],
+    "stdout": "2026-12-11T09:14:02Z support  ticket 8812 opened\ncustomer     [EMAIL]\ncallback     [PHONE]  in the 555-01xx range reserved for fiction\nmobile       [PHONE]\ncard on file [CARD]  synthetic 9999 issuer range\nprevious card 9999 8888 7777 6669  same shape, fails the checksum, must survive\nidentity     [CN_ID]\npayout       [IBAN]\ntax id       [SSN]\nserver       [IPV4] and [IPV4] and [IPV6]\nroute id     ORDER-2026-0001234567  must survive\nshort phone  555-1234  too short, must survive\nauthorization  [credential stripped before this file was written]\nreset link   portal.example.com/reset?user=[EMAIL]&expires=3600\nclosing note ticket closed by agent 44\n",
+    "stderr": "references/sample-support-log.txt: 11 redaction(s)\n  EMAIL  2\n  IBAN   1\n  CN_ID  1\n  CARD   1\n  SSN    1\n  IPV6   1\n  IPV4   2\n  PHONE  2\n  offsets (line number, then character start-end, end exclusive):\n    EMAIL  line 2  char 62-82\n    PHONE  line 3  char 96-107\n    PHONE  line 4  char 165-182\n    CARD   line 5  char 196-215\n    CN_ID  line 7  char 338-356\n    IBAN   line 8  char 370-394\n    SSN    line 9  char 408-419\n    IPV4   line 10  char 433-443\n    IPV4   line 10  char 448-460\n    IPV6   line 10  char 465-477\n    EMAIL  line 14  char 683-703\n  the matched text is not printed here, only its category and position\n",
+    "returncode": 1
+  },
+  "mask": {
+    "argv": [
+      "scripts/redact.py",
+      "references/sample-support-log.txt",
+      "--style",
+      "mask"
+    ],
+    "stdout": "2026-12-11T09:14:02Z support  ticket 8812 opened\ncustomer     ***\ncallback     ***  in the 555-01xx range reserved for fiction\nmobile       ***\ncard on file ***  synthetic 9999 issuer range\nprevious card 9999 8888 7777 6669  same shape, fails the checksum, must survive\nidentity     ***\npayout       ***\ntax id       ***\nserver       *** and *** and ***\nroute id     ORDER-2026-0001234567  must survive\nshort phone  555-1234  too short, must survive\nauthorization  [credential stripped before this file was written]\nreset link   portal.example.com/reset?user=***&expires=3600\nclosing note ticket closed by agent 44\n",
+    "stderr": "",
+    "returncode": 1
+  },
+  "pseudonym": {
+    "argv": [
+      "scripts/redact.py",
+      "references/sample-support-log.txt",
+      "--style",
+      "pseudonym"
+    ],
+    "stdout": "2026-12-11T09:14:02Z support  ticket 8812 opened\ncustomer     EMAIL_1\ncallback     PHONE_1  in the 555-01xx range reserved for fiction\nmobile       PHONE_2\ncard on file CARD_1  synthetic 9999 issuer range\nprevious card 9999 8888 7777 6669  same shape, fails the checksum, must survive\nidentity     CN_ID_1\npayout       IBAN_1\ntax id       SSN_1\nserver       IPV4_1 and IPV4_2 and IPV6_1\nroute id     ORDER-2026-0001234567  must survive\nshort phone  555-1234  too short, must survive\nauthorization  [credential stripped before this file was written]\nreset link   portal.example.com/reset?user=EMAIL_1&expires=3600\nclosing note ticket closed by agent 44\n",
+    "stderr": "",
+    "returncode": 1
+  },
+  "clean": {
+    "argv": [
+      "scripts/redact.py",
+      "references/sample-clean-note.txt"
+    ],
+    "stdout": "2026-12-11T10:02:00Z deploy finished, 44 checks green, no customer data in this note.\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  "categories": {
+    "argv": [
+      "scripts/redact.py",
+      "--list-categories"
+    ],
+    "stdout": "EMAIL\nAUTH\nIBAN\nCN_ID\nCARD\nSSN\nIPV6\nIPV4\nPHONE\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  "sample_input": "2026-12-11T09:14:02Z support  ticket 8812 opened\ncustomer     jane.doe@example.com\ncallback     +1 555 0100  in the 555-01xx range reserved for fiction\nmobile       +86 138 0013 8000\ncard on file 9999 8888 7777 6668  synthetic 9999 issuer range\nprevious card 9999 8888 7777 6669  same shape, fails the checksum, must survive\nidentity     990000190001010016\npayout       ZZ8212345678901234567890\ntax id       555-01-1234\nserver       192.0.2.44 and 198.51.100.7 and 2001:db8::42\nroute id     ORDER-2026-0001234567  must survive\nshort phone  555-1234  too short, must survive\nauthorization  [credential stripped before this file was written]\nreset link   portal.example.com/reset?user=jane.doe@example.com&expires=3600\nclosing note ticket closed by agent 44\n",
+  "near_miss": {
+    "argv": [
+      "scripts/redact.py",
+      "near-miss.txt",
+      "--report"
+    ],
+    "input": "account      12345678901234567890\ncard         9999 8888 7777 6669\nref          ORDER-2026-0001234567\nphone        555-1234\nshort id     8812\nip           999.1.1.1\nversion      1.2.3.4.5\nmac          00:1a:2b:3c:4d:5e\ndate         2026-12-11\namount       12,345.67\nsku          AB12CD34EF56\n",
+    "stdout": "account      12345678901234567890\ncard         9999 8888 7777 6669\nref          ORDER-2026-0001234567\nphone        555-1234\nshort id     8812\nip           999.1.1.1\nversion      1.2.3.4.5\nmac          00:1a:2b:3c:4d:5e\ndate         2026-12-11\namount       12,345.67\nsku          AB12CD34EF56\n",
+    "stderr": "near-miss.txt: 0 redaction(s)\n  the matched text is not printed here, only its category and position\n",
+    "returncode": 0
+  },
+  "map_run": {
+    "argv": [
+      "scripts/redact.py",
+      "references/sample-support-log.txt",
+      "--style",
+      "pseudonym",
+      "--map",
+      "restore-map.jsonl"
+    ],
+    "stdout": "2026-12-11T09:14:02Z support  ticket 8812 opened\ncustomer     EMAIL_1\ncallback     PHONE_1  in the 555-01xx range reserved for fiction\nmobile       PHONE_2\ncard on file CARD_1  synthetic 9999 issuer range\nprevious card 9999 8888 7777 6669  same shape, fails the checksum, must survive\nidentity     CN_ID_1\npayout       IBAN_1\ntax id       SSN_1\nserver       IPV4_1 and IPV4_2 and IPV6_1\nroute id     ORDER-2026-0001234567  must survive\nshort phone  555-1234  too short, must survive\nauthorization  [credential stripped before this file was written]\nreset link   portal.example.com/reset?user=EMAIL_1&expires=3600\nclosing note ticket closed by agent 44\n",
+    "stderr": "redact: warning: restore-map.jsonl: this file holds the original values in clear text. Treat it exactly like the input: keep it out of the folder you hand over, and delete it once you no longer need to turn the redacted text back into the original.\n",
+    "returncode": 1,
+    "map": "{\"pseudonym\": \"CARD_1\", \"category\": \"CARD\", \"value\": \"9999 8888 7777 6668\"}\n{\"pseudonym\": \"CN_ID_1\", \"category\": \"CN_ID\", \"value\": \"990000190001010016\"}\n{\"pseudonym\": \"EMAIL_1\", \"category\": \"EMAIL\", \"value\": \"jane.doe@example.com\"}\n{\"pseudonym\": \"IBAN_1\", \"category\": \"IBAN\", \"value\": \"ZZ8212345678901234567890\"}\n{\"pseudonym\": \"IPV4_1\", \"category\": \"IPV4\", \"value\": \"192.0.2.44\"}\n{\"pseudonym\": \"IPV4_2\", \"category\": \"IPV4\", \"value\": \"198.51.100.7\"}\n{\"pseudonym\": \"IPV6_1\", \"category\": \"IPV6\", \"value\": \"2001:db8::42\"}\n{\"pseudonym\": \"PHONE_1\", \"category\": \"PHONE\", \"value\": \"+1 555 0100\"}\n{\"pseudonym\": \"PHONE_2\", \"category\": \"PHONE\", \"value\": \"+86 138 0013 8000\"}\n{\"pseudonym\": \"SSN_1\", \"category\": \"SSN\", \"value\": \"555-01-1234\"}\n"
+  }
+}
