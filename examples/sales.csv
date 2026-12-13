@@ -1,0 +1,6 @@
+Order ID;Order Date;Region;Amount;Discount;Notes;
+O-1001;2024-10-01;North;1200.50;0.05;repeat buyer;
+O-1002;2024-10-02;North;980;0.10;;
+O-1003;2024-10-04;South;n/a;0.00;refund enquiry;
+O-1004;2024-10-05;South;1440.75;0.10;;
+O-1005;2024-10-07;East;310.20;0.00;;
