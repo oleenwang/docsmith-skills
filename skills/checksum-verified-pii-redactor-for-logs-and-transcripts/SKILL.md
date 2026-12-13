@@ -39,7 +39,7 @@ use_cases:
   - Prove what was removed with a per-category count and an offset list that never prints the removed value
   - Gate a release pipeline so a log containing personal data fails the build instead of being committed
 support: Reply to the purchase email; a correctness or security issue gets a patched version
-
+---
 
 # Checksum-Verified PII Redactor for Logs and Transcripts
 
@@ -60,7 +60,7 @@ sentence.
 ## What it does
 
 | Category | Caught | Decided by |
-|  | --- | --- |
+| --- | --- | --- |
 | `EMAIL` | `jane.doe@example.com`, including inside a URL or query string | shape |
 | `PHONE` | `+1 555 0100`, `+86 138 0013 8000`, `(555) 123-4567`, `020 7946 0958` | shape plus a 7-15 digit count |
 | `CARD` | 13-19 digits, optionally separated by spaces or dashes | **Luhn checksum** |
