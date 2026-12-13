@@ -36,7 +36,7 @@ use_cases:
   - Gate a data pipeline so it fails when a promised numeric column arrives as text
   - Audit a supplier or export CSV without uploading it to a web tool
 support: Reply to the purchase email; correctness or security issues get a patched version
-
+---
 
 # csv column type checker
 
@@ -51,7 +51,7 @@ customer list: it stays on the machine that runs the tool.
 ## What it does
 
 | Script | What it does |
-|  | --- |
+| --- | --- |
 | `scripts/table_inspect.py` | delimiter sniff, header cleanup, per-column type, statistics and verdict |
 | `scripts/table_gate.py` | declare the types you expect; exits non-zero when the file disagrees |
 
