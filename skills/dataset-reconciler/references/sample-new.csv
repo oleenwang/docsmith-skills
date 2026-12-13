@@ -1,0 +1,6 @@
+Currency,Entry ID,Value Date,Counterparty,Amount,Reference
+EUR, E-1001 ,2024-10-01,Northwind Ltd,"1.200,50",INV-8801
+EUR,E-1002,2024-10-02,Cafe Rouge,980.00,INV-8802
+EUR,E-1004,5 Oct 2024,Delta Tools,1440.75,INV-8804
+EUR,E-1005,2024-10-07,Eastline,320.20,INV-8805
+EUR,E-1006,2024-10-09,Newline Co,88.00,INV-8806
